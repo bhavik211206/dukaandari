@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Product Management{% endblock %}
+
+{% block content %}
+<div class="page-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <div>
+        <h1>Product Management</h1>
+        <p style="color: var(--text-muted);">Manage your catalog, prices and product categories.</p>
+    </div>
+    <button class="btn btn-primary" onclick="toggleModal('addProductModal')">
+        <i data-lucide="plus"></i>
+        Add New Product
+    </button>
+</div>
+
+<!-- Search & Filter Bar -->
+<div class="card" style="padding: 1.5rem; margin-bottom: 1.5rem;">
+    <div style="display: flex; gap: 1rem;">
+        <div style="flex: 1; position: relative;">
+            <i data-lucide="search" style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); width: 18px; color: var(--text-muted);"></i>
+            <input type="text" placeholder="Search by product name or SKU..." style="padding-left: 3rem;">
+        </div>
+        <select style="width: 200px;">
+            <option>All Categories</option>
+            <option>Groceries</option>
+            <option>Snacks</option>
+            <option>Personal Care</option>
+            <option>Household</option>
+        </select>
+        <button class="btn btn-outline" style="padding: 0.75rem 1rem;">Filter</button>
+    </div>
+</div>
+
+<!-- Product Table -->
+<div class="card">
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>SKU</th>
+                    <th>Product Name</th>
+                    <th>Category</th>
+                    <th>Price (₹)</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="productTableBody">
+                <!-- Sample Row 1 -->
+                <tr>
+                    <td>MAG-001</td>
+                    <td style="font-weight: 500;">Maggi Masala 70g</td>
+                    <td><span style="background: var(--bg-main); padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.8rem;">Snacks</span></td>
+                    <td>₹14.00</td>
+                    <td style="display: flex; gap: 0.5rem;">
+                        <button class="btn btn-outline" style="padding: 0.4rem; background: rgba(99, 102, 241, 0.1); color: var(--primary); border: none;">
+                            <i data-lucide="edit-3" style="width: 16px;"></i>
+                        </button>
+                        <button class="btn btn-outline" style="padding: 0.4rem; background: rgba(239, 68, 68, 0.1); color: var(--danger); border: none;">
+                            <i data-lucide="trash-2" style="width: 16px;"></i>
+                        </button>
+                    </td>
+                </tr>
+                <!-- Sample Row 2 -->
+                <tr>
+                    <td>ATT-042</td>
+                    <td style="font-weight: 500;">Aashirvaad Atta 5kg</td>
+                    <td><span style="background: var(--bg-main); padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.8rem;">Groceries</span></td>
+                    <td>₹285.00</td>
+                    <td style="display: flex; gap: 0.5rem;">
+                        <button class="btn btn-outline" style="padding: 0.4rem; background: rgba(99, 102, 241, 0.1); color: var(--primary); border: none;">
+                            <i data-lucide="edit-3" style="width: 16px;"></i>
+                        </button>
+                        <button class="btn btn-outline" style="padding: 0.4rem; background: rgba(239, 68, 68, 0.1); color: var(--danger); border: none;">
+                            <i data-lucide="trash-2" style="width: 16px;"></i>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Add Product Modal -->
+<div id="addProductModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+    <div class="card" style="width: 500px; padding: 2rem; position: relative;">
+        <button onclick="toggleModal('addProductModal')" style="position: absolute; right: 1.5rem; top: 1.5rem; background: none; border: none; cursor: pointer;">
+            <i data-lucide="x"></i>
+        </button>
+        <h2 style="margin-bottom: 1.5rem;">Add New Product</h2>
+        <form id="productForm">
+            <div class="grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label>SKU (Barcode)</label>
+                    <input type="text" name="sku">
+                </div>
+            </div>
+            <div class="grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group">
+                    <label>Category</label>
+                    <select name="category">
+                        <option>Groceries</option>
+                        <option>Snacks</option>
+                        <option>Personal Care</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Selling Price (₹)</label>
+                    <input type="number" step="0.01" name="price" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea rows="3" name="description"></textarea>
+            </div>
+            <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                <button type="submit" class="btn btn-primary" style="flex: 1; justify-content: center;">Save Product</button>
+                <button type="button" onclick="toggleModal('addProductModal')" class="btn btn-outline" style="flex: 1; justify-content: center;">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function toggleModal(id) {
+        const modal = document.getElementById(id);
+        modal.style.display = modal.style.display === 'none' ? 'flex' : 'none';
+        lucide.createIcons();
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-header" style="margin-bottom: 2rem;">
+    <h1>Business Overview</h1>
+    <p style="color: var(--text-muted);">Welcome back, {{ current_user.username }}! Here is what's happening today.</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-label">Total Revenue (Today)</div>
+        <div class="stat-value">₹8,450.00</div>
+        <div class="stat-trend trend-up">
+            <i data-lucide="arrow-up-right"></i>
+            <span>+12.5% vs yesterday</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Total Bills (Today)</div>
+        <div class="stat-value">24</div>
+        <div class="stat-trend trend-up">
+            <i data-lucide="arrow-up-right"></i>
+            <span>+4 bills vs yesterday</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Low Stock Alerts</div>
+        <div class="stat-value" style="color: var(--danger);">5 Items</div>
+        <div class="stat-trend" style="color: var(--text-muted);">Check inventory now</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Top Selling Item</div>
+        <div class="stat-value">Aashirvaad Atta</div>
+        <div class="stat-trend" style="color: var(--secondary);">12 units sold today</div>
+    </div>
+</div>
+
+<div class="grid" style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+    <!-- Sales Chart -->
+    <div class="card" style="padding: 1.5rem;">
+        <div class="card-header" style="padding: 0; margin-bottom: 1.5rem; border: none;">
+            <h3>Sales Trend (Last 7 Days)</h3>
+            <select style="width: auto; padding: 0.5rem;">
+                <option>Weekly</option>
+                <option>Monthly</option>
+            </select>
+        </div>
+        <canvas id="salesChart" height="200"></canvas>
+    </div>
+
+    <!-- Recent Activities / Low Stock List -->
+    <div class="card" style="padding: 1.5rem;">
+        <div class="card-header" style="padding: 0; margin-bottom: 1.5rem; border: none;">
+            <h3>Low Stock Products</h3>
+            <a href="{{ url_for('inventory') }}" style="font-size: 0.8rem; color: var(--primary);">View All</a>
+        </div>
+        <div class="stock-list">
+            <div class="stock-item" style="display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid var(--border);">
+                <div>
+                    <div style="font-weight: 500;">Maggi Noodles 70g</div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">Stock: 4 units</div>
+                </div>
+                <div style="color: var(--danger); font-weight: 600;">Critical</div>
+            </div>
+            <div class="stock-item" style="display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid var(--border);">
+                <div>
+                    <div style="font-weight: 500;">Fortune Soy Oil 1L</div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">Stock: 8 units</div>
+                </div>
+                <div style="color: var(--accent); font-weight: 600;">Low</div>
+            </div>
+            <div class="stock-item" style="display: flex; justify-content: space-between; padding: 0.75rem 0;">
+                <div>
+                    <div style="font-weight: 500;">Dettol Soap 125g</div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">Stock: 9 units</div>
+                </div>
+                <div style="color: var(--accent); font-weight: 600;">Low</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h3>Recent Bills</h3>
+        <a href="{{ url_for('reports') }}" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.8rem;">View All Sales</a>
+    </div>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Bill ID</th>
+                    <th>Customer</th>
+                    <th>Items</th>
+                    <th>Total Amount</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>#BILL-1092</td>
+                    <td>Rahul Sharma</td>
+                    <td>Maggi, Amul Butter</td>
+                    <td>₹240.00</td>
+                    <td>2:45 PM</td>
+                    <td><span style="background: rgba(16, 185, 129, 0.1); color: var(--secondary); padding: 0.25rem 0.5rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600;">Paid</span></td>
+                </tr>
+                <tr>
+                    <td>#BILL-1091</td>
+                    <td>Anita Rao</td>
+                    <td>Lux Soap, Pepsodent</td>
+                    <td>₹185.00</td>
+                    <td>2:10 PM</td>
+                    <td><span style="background: rgba(16, 185, 129, 0.1); color: var(--secondary); padding: 0.25rem 0.5rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600;">Paid</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const ctx = document.getElementById('salesChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+            datasets: [{
+                label: 'Revenue (₹)',
+                data: [4200, 5800, 3900, 6100, 7500, 9200, 8450],
+                borderColor: '#6366f1',
+                backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: { beginAtZero: true, grid: { display: false } },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+</script>
+{% endblock %}

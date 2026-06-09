@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block title %}Sales Reports{% endblock %}
+
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="page-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <div>
+        <h1>Sales & Analytics</h1>
+        <p style="color: var(--text-muted);">View detailed sales reports and business performance metrics.</p>
+    </div>
+    <div style="display: flex; gap: 1rem;">
+        <div style="display: flex; background: var(--bg-card); border-radius: 8px; padding: 4px; border: 1px solid var(--border);">
+            <button class="btn btn-outline" style="border: none; background: var(--primary); color: white; padding: 0.5rem 1rem; border-radius: 6px;">Daily</button>
+            <button class="btn btn-outline" style="border: none; padding: 0.5rem 1rem;">Monthly</button>
+            <button class="btn btn-outline" style="border: none; padding: 0.5rem 1rem;">Custom</button>
+        </div>
+        <button class="btn btn-primary">
+            <i data-lucide="download"></i>
+            Export PDF
+        </button>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-label">Total Sales (June)</div>
+        <div class="stat-value">₹1,42,500.00</div>
+        <div class="stat-trend trend-up">
+            <i data-lucide="trending-up"></i>
+            <span>+15% from May</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Net Profit (June)</div>
+        <div class="stat-value">₹32,400.00</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Total Invoices</div>
+        <div class="stat-value">458</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Avg. Ticket Size</div>
+        <div class="stat-value">₹311.00</div>
+    </div>
+</div>
+
+<div class="grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+    <div class="card" style="padding: 1.5rem;">
+        <h3>Category Wise Sales</h3>
+        <div style="height: 300px; display: flex; align-items: center; justify-content: center;">
+            <canvas id="categoryChart"></canvas>
+        </div>
+    </div>
+    <div class="card" style="padding: 1.5rem;">
+        <h3>Revenue vs Expenses</h3>
+        <div style="height: 300px; display: flex; align-items: center; justify-content: center;">
+            <canvas id="revenueChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h3>Detailed Sales Records</h3>
+        <div style="display: flex; gap: 1rem;">
+            <input type="date" style="padding: 0.5rem; font-size: 0.8rem;">
+            <input type="text" placeholder="Filter by bill no..." style="padding: 0.5rem; font-size: 0.8rem;">
+        </div>
+    </div>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Invoice #</th>
+                    <th>Customer</th>
+                    <th>Total Items</th>
+                    <th>Subtotal</th>
+                    <th>Discount</th>
+                    <th>Final Amount</th>
+                    <th>Payment</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>06 Jun 2024</td>
+                    <td style="color: var(--primary); font-weight: 500;">#INV-1092</td>
+                    <td>Rahul Sharma</td>
+                    <td>3</td>
+                    <td>₹260.00</td>
+                    <td>₹20.00</td>
+                    <td style="font-weight: 700;">₹240.00</td>
+                    <td><span style="font-size: 0.75rem; background: #e0f2fe; color: #0369a1; padding: 0.2rem 0.5rem; border-radius: 4px;">UPI</span></td>
+                </tr>
+                <tr>
+                    <td>06 Jun 2024</td>
+                    <td style="color: var(--primary); font-weight: 500;">#INV-1091</td>
+                    <td>Anita Rao</td>
+                    <td>2</td>
+                    <td>₹185.00</td>
+                    <td>₹0.00</td>
+                    <td style="font-weight: 700;">₹185.00</td>
+                    <td><span style="font-size: 0.75rem; background: #fef3c7; color: #92400e; padding: 0.2rem 0.5rem; border-radius: 4px;">CASH</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Category Chart
+    const catCtx = document.getElementById('categoryChart').getContext('2d');
+    new Chart(catCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Groceries', 'Snacks', 'Personal Care', 'Household'],
+            datasets: [{
+                data: [45, 25, 20, 10],
+                backgroundColor: ['#6366f1', '#10b981', '#f59e0b', '#ef4444'],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'bottom' }
+            }
+        }
+    });
+
+    // Revenue Chart
+    const revCtx = document.getElementById('revenueChart').getContext('2d');
+    new Chart(revCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+            datasets: [
+                {
+                    label: 'Revenue',
+                    data: [32000, 45000, 38000, 27500],
+                    backgroundColor: '#6366f1'
+                },
+                {
+                    label: 'Expenses',
+                    data: [15000, 18000, 14000, 12000],
+                    backgroundColor: '#e2e8f0'
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: { beginAtZero: true, grid: { display: false } },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+</script>
+{% endblock %}

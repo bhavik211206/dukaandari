@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}About Project{% endblock %}
+
+{% block content %}
+<div class="main-content" style="max-width: 1000px; margin: 0 auto; padding: 4rem 2rem;">
+    <h1 style="font-size: 2.5rem; margin-bottom: 1.5rem; color: var(--primary);">About Dukandari</h1>
+    <p style="font-size: 1.1rem; line-height: 1.6; color: var(--text-muted); margin-bottom: 2rem;">
+        Dukandari is a modern, smart retail management solution specifically crafted for small shops and kirana stores. Our mission is to digitize traditional retail by providing tools that were once only available to large-scale enterprises.
+    </p>
+
+    <div class="grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+        <div class="card" style="padding: 2rem;">
+            <h3 style="margin-bottom: 1rem;">The Challenge</h3>
+            <p style="color: var(--text-muted);">Traditional shopkeepers often struggle with manual bookkeeping, stock-outs, and inaccurate sales data. This leads to wasted time and lost revenue.</p>
+        </div>
+        <div class="card" style="padding: 2rem;">
+            <h3 style="margin-bottom: 1rem;">Our Solution</h3>
+            <p style="color: var(--text-muted);">Dukandari automates the billing process, tracks every item in inventory, and generates real-time reports to help business owners make data-driven decisions.</p>
+        </div>
+    </div>
+
+    <div class="tech-stack" style="margin-top: 4rem;">
+        <h2 style="margin-bottom: 1.5rem;">Built With Modern Tech</h2>
+        <ul style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <li class="btn btn-outline">Python (Flask)</li>
+            <li class="btn btn-outline">MySQL</li>
+            <li class="btn btn-outline">HTML5 / Modern CSS</li>
+            <li class="btn btn-outline">JavaScript</li>
+            <li class="btn btn-outline">Lucide Icons</li>
+        </ul>
+    </div>
+
+    <div style="margin-top: 4rem; text-align: center;">
+        <a href="{{ url_for('index') }}" class="btn btn-primary">Back to Home</a>
+    </div>
+</div>
+{% endblock %}

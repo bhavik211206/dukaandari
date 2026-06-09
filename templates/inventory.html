@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Inventory Management{% endblock %}
+
+{% block content %}
+<div class="page-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <div>
+        <h1>Inventory Control</h1>
+        <p style="color: var(--text-muted);">Track stock levels, monitor low stock items and update inventory.</p>
+    </div>
+    <div style="display: flex; gap: 1rem;">
+        <button class="btn btn-outline">
+            <i data-lucide="download"></i>
+            Export Report
+        </button>
+        <button class="btn btn-primary" onclick="toggleModal('updateStockModal')">
+            <i data-lucide="refresh-cw"></i>
+            Stock Adjustment
+        </button>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-label">Total Items in Stock</div>
+        <div class="stat-value">1,245</div>
+    </div>
+    <div class="stat-card" style="border-left: 4px solid var(--danger);">
+        <div class="stat-label">Critical Stock (0-5)</div>
+        <div class="stat-value" style="color: var(--danger);">2 Items</div>
+    </div>
+    <div class="stat-card" style="border-left: 4px solid var(--accent);">
+        <div class="stat-label">Low Stock (5-15)</div>
+        <div class="stat-value" style="color: var(--accent);">8 Items</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Last Stock Update</div>
+        <div class="stat-value" style="font-size: 1.25rem;">Today, 10:30 AM</div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h3>Stock Inventory</h3>
+        <div style="display: flex; gap: 0.5rem;">
+            <input type="text" placeholder="Quick search..." style="width: 250px; padding: 0.5rem 1rem;">
+        </div>
+    </div>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Current Stock</th>
+                    <th>Min. Threshold</th>
+                    <th>Status</th>
+                    <th>Last Updated</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="font-weight: 500;">Maggi Masala 70g</td>
+                    <td>4 units</td>
+                    <td>10 units</td>
+                    <td><span style="color: var(--danger); font-weight: 600; font-size: 0.8rem; background: rgba(239, 68, 68, 0.1); padding: 0.25rem 0.5rem; border-radius: 4px;">CRITICAL</span></td>
+                    <td>2 hours ago</td>
+                    <td>
+                        <button class="btn btn-outline" style="padding: 0.4rem; border: none; background: var(--bg-main);">
+                            <i data-lucide="plus-circle" style="width: 18px; color: var(--primary);"></i>
+                        </button>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 500;">Fortune Soy Oil 1L</td>
+                    <td>12 units</td>
+                    <td>15 units</td>
+                    <td><span style="color: var(--accent); font-weight: 600; font-size: 0.8rem; background: rgba(245, 158, 11, 0.1); padding: 0.25rem 0.5rem; border-radius: 4px;">LOW</span></td>
+                    <td>Yesterday</td>
+                    <td>
+                        <button class="btn btn-outline" style="padding: 0.4rem; border: none; background: var(--bg-main);">
+                            <i data-lucide="plus-circle" style="width: 18px; color: var(--primary);"></i>
+                        </button>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 500;">Aashirvaad Atta 5kg</td>
+                    <td>45 units</td>
+                    <td>10 units</td>
+                    <td><span style="color: var(--secondary); font-weight: 600; font-size: 0.8rem; background: rgba(16, 185, 129, 0.1); padding: 0.25rem 0.5rem; border-radius: 4px;">HEALTHY</span></td>
+                    <td>3 days ago</td>
+                    <td>
+                        <button class="btn btn-outline" style="padding: 0.4rem; border: none; background: var(--bg-main);">
+                            <i data-lucide="plus-circle" style="width: 18px; color: var(--primary);"></i>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    function toggleModal(id) {
+        // Modal logic (impl later)
+    }
+</script>
+{% endblock %}
